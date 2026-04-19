@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dandara West ❤️ - Calculadora</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Fundo de montanhas congeladas */
+            background-image: url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=2076&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Nome com letras modificadas e brilho rosa */
+        h1.titulo-brilhante {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+            /* Efeito Neon Rosa */
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #ff1493,
+                0 0 40px #ff1493,
+                0 0 80px #ff1493,
+                0 0 90px #ff007f,
+                0 0 100px #ff007f,
+                0 0 150px #ff007f;
+        }
+
+        /* Estilo da Calculadora (Efeito de Vidro) */
+        .calculadora {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+            width: 320px;
+        }
+
+        /* Visor da Calculadora */
+        #visor {
+            width: 100%;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.4);
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 2rem;
+            text-align: right;
+            padding: 10px;
+            outline: none;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        /* Grid dos botões */
+        .botoes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        /* Botões em geral */
+        button {
+            height: 60px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: rgba(255, 20, 147, 0.5); /* Fica rosa ao passar o mouse */
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px #ff1493;
+        }
+
+        button:active {
+            transform: translateY(2px);
+        }
+
+        /* Botões especiais */
+        .operador {
+            background: rgba(255, 20, 147, 0.4);
+            color: #fff;
+        }
+
+        .igual {
+            background: #ff1493;
+            grid-column: span 2;
+            box-shadow: 0 0 10px #ff1493;
+        }
+
+        .limpar {
+            background: rgba(255, 50, 50, 0.6);
+            grid-column: span 2;
+        }
+        
+        .limpar:hover {
+            background: rgba(255, 50, 50, 0.9);
+            box-shadow: 0 0 15px red;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1 class="titulo-brilhante">Dandara West ❤️</h1>
+
+    <div class="calculadora">
+        <input type="text" id="visor" disabled placeholder="0">
+        <div class="botoes">
+            <button class="limpar" onclick="limparVisor()">C</button>
+            <button class="operador" onclick="adicionarNoVisor('/')">÷</button>
+            <button class="operador" onclick="adicionarNoVisor('*')">×</button>
+            
+            <button onclick="adicionarNoVisor('7')">7</button>
+            <button onclick="adicionarNoVisor('8')">8</button>
+            <button onclick="adicionarNoVisor('9')">9</button>
+            <button class="operador" onclick="adicionarNoVisor('-')">-</button>
+            
+            <button onclick="adicionarNoVisor('4')">4</button>
+            <button onclick="adicionarNoVisor('5')">5</button>
+            <button onclick="adicionarNoVisor('6')">6</button>
+            <button class="operador" onclick="adicionarNoVisor('+')">+</button>
+            
+            <button onclick="adicionarNoVisor('1')">1</button>
+            <button onclick="adicionarNoVisor('2')">2</button>
+            <button onclick="adicionarNoVisor('3')">3</button>
+            <button class="igual" onclick="calcular()">=</button>
+            
+            <button onclick="adicionarNoVisor('0')" style="grid-column: span 2;">0</button>
+            <button onclick="adicionarNoVisor('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        const visor = document.getElementById('visor');
+
+        // Adiciona os números e operadores na tela
+        function adicionarNoVisor(valor) {
+            if (visor.value === "0" || visor.value === "Erro") {
+                visor.value = valor;
+            } else {
+                visor.value += valor;
+            }
+        }
+
+        // Limpa tudo
+        function limparVisor() {
+            visor.value = '';
+        }
+
+        // Faz o cálculo mágico
+        function calcular() {
+            try {
+                if(visor.value !== '') {
+                    visor.value = eval(visor.value);
+                }
+            } catch (erro) {
+                visor.value = "Erro";
+            }
+        }
+    </script>
+</body>
+</html>
